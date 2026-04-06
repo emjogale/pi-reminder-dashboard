@@ -29,7 +29,16 @@ async function loadReminders() {
 
   reminders.forEach((reminder) => {
     const li = document.createElement("li");
-    li.textContent = reminder.text;
+
+    const text = document.createElement("span");
+    text.textContent = reminder.text;
+
+    const priority = document.createElement("span");
+    priority.textContent = reminder.priority;
+
+    li.appendChild(text);
+    li.append(priority);
+
     list.appendChild(li);
   });
 }
