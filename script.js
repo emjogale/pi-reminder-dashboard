@@ -2,10 +2,19 @@
 	console.log('script is running'); */
 
 	 function updateTime() {
-	 console.log("running  updateTime")
-	  const now = new Date();
-	console.log("now is : ", now);
-	  document.getElementById('time').textContent = "Current time: " + now.toLocaleString();
+		 const now = new Date();
+		 
+		 document.getElementById('date').textContent = now.toLocaleDateString('en-GB', {
+      weekday: 'long',
+      day: 'numeric',
+			 month: 'long',
+	  year: 'numeric'
+    });
+		 document.getElementById('time').textContent = now.toLocaleString('en-GB', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    });
 	}
 	  updateTime();
 	  setInterval(updateTime, 1000);
