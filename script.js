@@ -1,6 +1,4 @@
-/*  document.getElementById('time').textContent = 'HELLO FROM JS LAND';
-	console.log('script is running'); */
-
+/* date / time card functions */
 function updateTime() {
   const now = new Date();
 
@@ -20,6 +18,7 @@ function updateTime() {
   });
 }
 
+/* reminder card functions */
 async function loadReminders() {
   const response = await fetch("/reminders.json");
   const reminders = await response.json();
@@ -42,6 +41,61 @@ async function loadReminders() {
     list.appendChild(li);
   });
 }
+
+/* weather card functions */
+const latitude = 53.5228;
+const longitude = -1.1285;
+
+async function loadWeather() {
+  const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FLondon`;
+
+  function getWeatherLabel(code) {
+    if (code === 0) return "Clear sky";
+    if (code === 1 || code === 2 || code === 3) return "Partly cloudy";
+    if (code === 45 || code === 48) return "Fog";
+    if (code === 51 || code === 53 || code === 55) return "Drizzle";
+    if (code === 61 || code === 63 || code === 65) return "Rain";
+    if (code === 71 || code === 73 || code === 75) return "Snow";
+    if (code === 95) return "Thunderstorm";
+    return "Unknown";
+  }
+
+  try {
+    const response = await fetch(weatherUrl);
+    console.log("weather status:", response.status);
+
+    if (!response.ok) {
+      throw new Error("Weather request failed: " + response.status);
+    }
+
+    if (!response.ok) {
+      document.getElementById("weather-summary").textContent =
+        "Weather temporarily unavailable";
+      return;
+    }
+
+    const data = await response.json();
+    console.log("weather data:", data);
+    console.log("temperature ", data.current.temperature_2m);
+
+    document.getElementById("weather-summary").textContent = getWeatherLabel(
+      data.current.weather_code,
+    );
+    document.getElementById("weather-temp").textContent =
+      data.current.temperature_2m + "*C";
+    document.getElementById("weather-range").textContent =
+      "High: " +
+      data.daily.temperature_2m_max[0] +
+      "*C" +
+      " Low: " +
+      data.daily.temperature_2m_min[0] +
+      "*C";
+  } catch (error) {
+    console.error("full weather error:", error);
+  }
+}
+
 updateTime();
 setInterval(updateTime, 1000);
 loadReminders();
+loadWeather();
