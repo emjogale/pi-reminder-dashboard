@@ -10,6 +10,13 @@ body {
   margin: auto;
 }
 
+footer {
+  background: white;
+  font-size: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+}
+
 .dashboard-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -66,9 +73,19 @@ li {
   border-radius: 8px;
 }
 
-footer {
-  background: white;
-  font-size: 0.75rem;
-  padding: 0.5rem;
-  border-radius: 8px;
+#weather-temp {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+#weather-summary {
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+  color: #555;
+}
+
+#weather-range {
+  font-size: 0.9rem;
+  color: #777;
 }

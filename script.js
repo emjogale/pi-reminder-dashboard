@@ -43,10 +43,26 @@ async function loadReminders() {
 }
 
 /* weather card functions */
-const latitude = 53.5228;
-const longitude = -1.1285;
+function loadWeatherForCurrentLocation() {
+  if (!navigator.geolocation) {
+    console.log("Geolocation not supported");
+    loadWeather(53.5228, -1.1285);
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      const latitude = position.coords.latitude;
+      const longitude = position.coords.longitude;
+      loadWeather(latitude, longitude);
+    },
+    (error) => {
+      console.error("Location failed", error);
+      loadWeather(53.5228, -1.1285);
+    },
+  );
+}
 
-async function loadWeather() {
+async function loadWeather(latitude, longitude) {
   const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FLondon`;
 
   function getWeatherLabel(code) {
@@ -78,9 +94,10 @@ async function loadWeather() {
     console.log("weather data:", data);
     console.log("temperature ", data.current.temperature_2m);
 
-    document.getElementById("weather-summary").textContent = getWeatherLabel(
-      data.current.weather_code,
-    );
+    ((document.getElementById("weather-location").textContent = data.timezone),
+      (document.getElementById("weather-summary").textContent = getWeatherLabel(
+        data.current.weather_code,
+      )));
     document.getElementById("weather-temp").textContent =
       data.current.temperature_2m + "*C";
     document.getElementById("weather-range").textContent =
@@ -98,4 +115,5 @@ async function loadWeather() {
 updateTime();
 setInterval(updateTime, 1000);
 loadReminders();
-loadWeather();
+loadWeatherForCurrentLocation();
+setInterval(loadWeatherForCurrentLocation, 30 * 60 * 1000);
