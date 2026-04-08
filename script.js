@@ -42,6 +42,24 @@ async function loadReminders() {
   });
 }
 
+function addReminder() {
+  const input = document.getElementById("reminder-input");
+  const list = document.getElementById("reminders-list");
+
+  const text = input.value.trim();
+  console.log(text);
+  if (!text) {
+    return;
+  }
+  const li = document.createElement("li");
+
+  const reminderText = document.createElement("span");
+  reminderText.textContent = text;
+
+  li.appendChild(reminderText);
+  list.appendChild(li);
+}
+
 /* weather card functions */
 function loadWeatherForCurrentLocation() {
   if (!navigator.geolocation) {
@@ -112,8 +130,13 @@ async function loadWeather(latitude, longitude) {
   }
 }
 
+/* start up area */
 updateTime();
 setInterval(updateTime, 1000);
 loadReminders();
 loadWeatherForCurrentLocation();
 setInterval(loadWeatherForCurrentLocation, 30 * 60 * 1000);
+
+document
+  .getElementById("add-reminder-btn")
+  .addEventListener("click", addReminder);
