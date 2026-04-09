@@ -32,6 +32,21 @@
         <div class="card">
           <h2>Reminders</h2>
           <input id="reminder-input" type="text" placeholder="Add reminder" />
+
+          <label for="priority-select">Priority:</label>
+          <select name="priority" id="priority-select">
+            <option value="high">High</option>
+            <option value="medium">Med</option>
+            <option value="low">Low</option>
+          </select>
+          <label for="category-select">Category</label>
+          <select name="category" id="category-select">
+            <option value="Life">Life</option>
+            <option value="Garden">Garden</option>
+            <option value="Coding">Coding</option>
+            <option value="TRW">TRW</option>
+          </select>
+
           <button id="add-reminder-btn">Add</button>
           <ul id="reminders-list"></ul>
         </div>
