@@ -20,7 +20,7 @@ function updateTime() {
 
 /* reminder card functions */
 async function loadReminders() {
-  const response = await fetch("/reminders.json");
+  const response = await fetch("api/reminders");
   const reminders = await response.json();
 
   const list = document.getElementById("reminders-list");
@@ -42,7 +42,7 @@ async function loadReminders() {
   });
 }
 
-function addReminder() {
+async function addReminder() {
   const input = document.getElementById("reminder-input");
   const list = document.getElementById("reminders-list");
 
@@ -51,6 +51,16 @@ function addReminder() {
   if (!text) {
     return;
   }
+  await fetch("/api/reminders", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ text }),
+  });
+  input.value = "";
+
+  loadReminders();
   const li = document.createElement("li");
 
   const reminderText = document.createElement("span");

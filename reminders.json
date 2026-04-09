@@ -1,5 +1,20 @@
 [
-  { "text": "Check TRW content ideas", "priority": "high", "category": "TRW" },
-  { "text": "Water seedlings", "priority": "high", "category": "Garden" },
-  { "text": "Review today's events", "priority": "low", "category": "Life" }
+  {
+    "text": "Check TRW content ideas",
+    "priority": "high",
+    "category": "TRW"
+  },
+  {
+    "text": "Water seedlings",
+    "priority": "high",
+    "category": "Garden"
+  },
+  {
+    "text": "Review today's events",
+    "priority": "low",
+    "category": "Life"
+  },
+  {
+    "text": "Get traffic. lights to work!!"
+  }
 ]

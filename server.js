@@ -6,6 +6,52 @@ const server = http.createServer((req, res) => {
   let filePath = "./index.html";
   let contentType = "text/html";
 
+  if (req.url === "/api/reminders" && req.method === "GET") {
+    fs.readFile("./reminders.json", (err, data) => {
+      if (err) {
+        res.writeHead(500);
+        res.end("Error reading reminders");
+        return;
+      }
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(data);
+    });
+    return;
+  }
+
+  if (req.url === "/api/reminders" && req.method === "POST") {
+    let body = "";
+
+    req.on("data", (chunk) => {
+      body += chunk.toString();
+    });
+
+    req.on("end", () => {
+      const newReminder = JSON.parse(body);
+
+      fs.readFile("./reminders.json", (err, data) => {
+        const reminders = JSON.parse(data);
+
+        reminders.push(newReminder);
+
+        fs.writeFile(
+          "./reminders.json",
+          JSON.stringify(reminders, null, 2),
+          (err) => {
+            if (err) {
+              res.writeHead(500);
+              res.end("Error reading reminders");
+              return;
+            }
+            res.writeHead(200);
+            res.end("Reminder saved");
+          },
+        );
+      });
+    });
+    return;
+  }
+
   if (req.url === "/style.css") {
     filePath = "./style.css";
     contentType = "text/css";
