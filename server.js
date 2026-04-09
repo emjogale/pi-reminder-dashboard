@@ -27,6 +27,7 @@ const server = http.createServer((req, res) => {
     });
 
     req.on("end", () => {
+      console.log("Raw body:", body);
       const newReminder = JSON.parse(body);
 
       fs.readFile("./reminders.json", (err, data) => {

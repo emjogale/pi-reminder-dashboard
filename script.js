@@ -36,7 +36,7 @@ async function loadReminders() {
     priority.textContent = reminder.priority;
 
     li.appendChild(text);
-    li.append(priority);
+    li.appendChild(priority);
 
     list.appendChild(li);
   });
@@ -44,10 +44,16 @@ async function loadReminders() {
 
 async function addReminder() {
   const input = document.getElementById("reminder-input");
+  const priorityInput = document.getElementById("priority-select");
+  const categoryInput = document.getElementById("category-select");
   const list = document.getElementById("reminders-list");
 
   const text = input.value.trim();
-  console.log(text);
+  const priority = priorityInput.value;
+  const category = categoryInput.value;
+  const reminder = { text, priority, category };
+  console.log("sending reminder:", reminder);
+
   if (!text) {
     return;
   }
@@ -56,19 +62,14 @@ async function addReminder() {
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ text }),
+    body: JSON.stringify(reminder),
   });
   input.value = "";
 
   loadReminders();
-  const li = document.createElement("li");
-
-  const reminderText = document.createElement("span");
-  reminderText.textContent = text;
-
-  li.appendChild(reminderText);
-  list.appendChild(li);
 }
+
+async function deleteReminder() {}
 
 /* weather card functions */
 function loadWeatherForCurrentLocation() {

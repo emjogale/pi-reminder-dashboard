@@ -16,5 +16,36 @@
   },
   {
     "text": "Get traffic. lights to work!!"
+  },
+  {
+    "text": "traffic lights!!"
+  },
+  {
+    "text": "lights"
+  },
+  {
+    "text": "debug this problemo",
+    "priority": "high",
+    "category": "Coding"
+  },
+  {
+    "text": "all good now",
+    "priority": "low",
+    "category": "Coding"
+  },
+  {
+    "text": "console watching",
+    "priority": "medium",
+    "category": "Coding"
+  },
+  {
+    "text": "are you not interested?",
+    "priority": "high",
+    "category": "Life"
+  },
+  {
+    "text": "new one here",
+    "priority": "high",
+    "category": "Life"
   }
 ]
