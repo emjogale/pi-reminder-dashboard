@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 const server = http.createServer((req, res) => {
+  console.log("URL:", req.url, "METHOD:", req.method);
   let filePath = "./index.html";
   let contentType = "text/html";
 
@@ -13,8 +14,19 @@ const server = http.createServer((req, res) => {
         res.end("Error reading reminders");
         return;
       }
-      res.writeHead(200, { "Content-Type": "application/json" });
-      res.end(data);
+      let reminders;
+      try {
+        reminders = JSON.parse(data);
+      } catch (error) {
+        res.writeHead(400);
+        res.end("Invalid JSON");
+        return;
+      }
+      res.writeHead(200, {
+        "Content-Type": "application/json",
+        "Cache-Control": "no-store",
+      });
+      res.end(JSON.stringify(reminders));
     });
     return;
   }
@@ -28,11 +40,29 @@ const server = http.createServer((req, res) => {
 
     req.on("end", () => {
       console.log("Raw body:", body);
-      const newReminder = JSON.parse(body);
+      let newReminder;
+      try {
+        newReminder = JSON.parse(body);
+      } catch (error) {
+        res.writeHead(500);
+        res.end("Invalid JSON");
+        return;
+      }
 
       fs.readFile("./reminders.json", (err, data) => {
-        const reminders = JSON.parse(data);
-
+        if (err) {
+          res.writeHead(500);
+          res.end("Error reading reminders");
+          return;
+        }
+        let reminders;
+        try {
+          reminders = JSON.parse(data);
+        } catch (error) {
+          res.writeHead(500);
+          res.end("Invalid JSON");
+          return;
+        }
         reminders.push(newReminder);
 
         fs.writeFile(
@@ -41,7 +71,7 @@ const server = http.createServer((req, res) => {
           (err) => {
             if (err) {
               res.writeHead(500);
-              res.end("Error reading reminders");
+              res.end("Error writing reminders");
               return;
             }
             res.writeHead(200);
@@ -49,6 +79,52 @@ const server = http.createServer((req, res) => {
           },
         );
       });
+    });
+    return;
+  }
+
+  if (req.url.startsWith("/api/reminders/") && req.method === "DELETE") {
+    const parts = req.url.split("/");
+    const id = Number(parts[parts.length - 1]);
+    if (isNaN(id)) {
+      res.writeHead(400);
+      res.end("Invalid reminder id");
+      return;
+    }
+    fs.readFile("./reminders.json", (err, data) => {
+      if (err) {
+        res.writeHead(500);
+        res.end("Error reading reminders");
+        return;
+      }
+      let reminders;
+      try {
+        reminders = JSON.parse(data);
+      } catch (error) {
+        res.writeHead(500);
+        res.end("Invalid JSON");
+        return;
+      }
+
+      const updatedReminders = reminders.filter(
+        (reminder) => Number(reminder.id) !== id,
+      );
+      console.log("before length", reminders.length);
+      console.log("after length", updatedReminders.length);
+      console.log("about to write updated reminders");
+      fs.writeFile(
+        "./reminders.json",
+        JSON.stringify(updatedReminders, null, 2),
+        (err) => {
+          if (err) {
+            res.writeHead(500);
+            res.end("Error writing reminders");
+            return;
+          }
+          res.writeHead(200);
+          res.end("Reminder deleted");
+        },
+      );
     });
     return;
   }

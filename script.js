@@ -20,9 +20,12 @@ function updateTime() {
 
 /* reminder card functions */
 async function loadReminders() {
-  const response = await fetch("api/reminders");
+  const response = await fetch("/api/reminders", {
+    method: "GET",
+    cache: "no-store",
+  });
   const reminders = await response.json();
-
+  console.log("loaded reminders", reminders);
   const list = document.getElementById("reminders-list");
   list.innerHTML = "";
 
@@ -35,8 +38,14 @@ async function loadReminders() {
     const priority = document.createElement("span");
     priority.textContent = reminder.priority;
 
+    const del = document.createElement("button");
+    del.textContent = "delete";
+    del.addEventListener("click", () => {
+      deleteReminder(reminder.id);
+    });
     li.appendChild(text);
     li.appendChild(priority);
+    li.appendChild(del);
 
     list.appendChild(li);
   });
@@ -51,7 +60,7 @@ async function addReminder() {
   const text = input.value.trim();
   const priority = priorityInput.value;
   const category = categoryInput.value;
-  const reminder = { text, priority, category };
+  const reminder = { text, priority, category, id: Date.now() };
   console.log("sending reminder:", reminder);
 
   if (!text) {
@@ -64,17 +73,25 @@ async function addReminder() {
     },
     body: JSON.stringify(reminder),
   });
+  console.log("add finished");
   input.value = "";
 
-  loadReminders();
+  await loadReminders();
 }
 
-async function deleteReminder() {}
+async function deleteReminder(id) {
+  const response = await fetch(`/api/reminders/${id}`, {
+    method: "DELETE",
+  });
+  console.log("delete status", response.status);
+  await loadReminders();
+}
 
 /* weather card functions */
 function loadWeatherForCurrentLocation() {
   if (!navigator.geolocation) {
     console.log("Geolocation not supported");
+
     loadWeather(53.5228, -1.1285);
     return;
   }
@@ -128,14 +145,14 @@ async function loadWeather(latitude, longitude) {
         data.current.weather_code,
       )));
     document.getElementById("weather-temp").textContent =
-      data.current.temperature_2m + "*C";
+      data.current.temperature_2m + "°C";
     document.getElementById("weather-range").textContent =
       "High: " +
       data.daily.temperature_2m_max[0] +
-      "*C" +
+      "°C" +
       " Low: " +
       data.daily.temperature_2m_min[0] +
-      "*C";
+      "°C";
   } catch (error) {
     console.error("full weather error:", error);
   }
