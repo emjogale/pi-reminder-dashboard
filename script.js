@@ -35,16 +35,25 @@ async function loadReminders() {
     const text = document.createElement("span");
     text.textContent = reminder.text;
 
+    const meta = document.createElement("div");
+    meta.classList.add("reminder-meta");
+
     const priority = document.createElement("span");
     priority.textContent = reminder.priority;
+    const category = document.createElement("span");
+    category.textContent = reminder.category;
 
     const del = document.createElement("button");
     del.textContent = "delete";
     del.addEventListener("click", () => {
       deleteReminder(reminder.id);
     });
+
+    meta.append(priority);
+    meta.append(category);
+
     li.appendChild(text);
-    li.appendChild(priority);
+    li.append(meta);
     li.appendChild(del);
 
     list.appendChild(li);
@@ -55,7 +64,6 @@ async function addReminder() {
   const input = document.getElementById("reminder-input");
   const priorityInput = document.getElementById("priority-select");
   const categoryInput = document.getElementById("category-select");
-  const list = document.getElementById("reminders-list");
 
   const text = input.value.trim();
   const priority = priorityInput.value;
