@@ -33,6 +33,7 @@ async function loadReminders() {
     const li = document.createElement("li");
 
     const text = document.createElement("span");
+    text.classList.add("reminder-text");
     text.textContent = reminder.text;
 
     const meta = document.createElement("div");
@@ -40,8 +41,10 @@ async function loadReminders() {
 
     const priority = document.createElement("span");
     priority.textContent = reminder.priority;
+    priority.classList.add("reminder-priority");
     const category = document.createElement("span");
     category.textContent = reminder.category;
+    category.classList.add("reminder-category");
 
     const del = document.createElement("button");
     del.textContent = "delete";
@@ -49,8 +52,8 @@ async function loadReminders() {
       deleteReminder(reminder.id);
     });
 
-    meta.append(priority);
     meta.append(category);
+    meta.append(priority);
 
     li.appendChild(text);
     li.append(meta);
