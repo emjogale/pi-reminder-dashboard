@@ -87,6 +87,13 @@ li {
 #add-reminder-btn {
   padding: 0.35rem 0.6rem;
 }
+
+.reminder-filter {
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
 #reminders-list {
   list-style: none;
   padding: 0;

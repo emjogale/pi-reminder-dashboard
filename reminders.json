@@ -1,20 +1,20 @@
 [
   {
-    "text": "check this one out",
-    "priority": "high",
-    "category": "Garden",
-    "id": 1776094188658
-  },
-  {
     "text": "medium life",
     "priority": "med",
     "category": "Life",
     "id": 1776095206854
   },
   {
-    "text": "low coding",
-    "priority": "low",
+    "text": "adding another one",
+    "priority": "high",
+    "category": "Life",
+    "id": 1776190252505
+  },
+  {
+    "text": "add sorting for categories or priority",
+    "priority": "med",
     "category": "Coding",
-    "id": 1776095219200
+    "id": 1776190314625
   }
 ]
