@@ -27,12 +27,14 @@ async function loadReminders() {
   });
   const reminders = await response.json();
   const categoryToShow = document.getElementById("category-filter").value;
-  console.log("category to show is", categoryToShow);
-
+  const remindersToShow =
+    categoryToShow === "All"
+      ? reminders
+      : reminders.filter((reminder) => reminder.category === categoryToShow);
   const list = document.getElementById("reminders-list");
   list.innerHTML = "";
 
-  reminders.forEach((reminder) => {
+  remindersToShow.forEach((reminder) => {
     const li = document.createElement("li");
 
     const text = document.createElement("span");
@@ -45,9 +47,9 @@ async function loadReminders() {
     const priority = document.createElement("span");
     priority.textContent = reminder.priority;
     priority.classList.add("reminder-priority");
-    const category = document.createElement("span");
-    category.textContent = reminder.category;
-    category.classList.add("reminder-category");
+    const categoryspan = document.createElement("span");
+    categoryspan.textContent = reminder.category;
+    categoryspan.classList.add("reminder-category");
 
     const del = document.createElement("button");
     del.textContent = "delete";
@@ -55,7 +57,7 @@ async function loadReminders() {
       deleteReminder(reminder.id);
     });
 
-    meta.append(category);
+    meta.append(categoryspan);
     meta.append(priority);
 
     li.appendChild(text);
