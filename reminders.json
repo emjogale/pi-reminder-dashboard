@@ -1,11 +1,5 @@
 [
   {
-    "text": "medium life",
-    "priority": "med",
-    "category": "Life",
-    "id": 1776095206854
-  },
-  {
     "text": "adding another one",
     "priority": "high",
     "category": "Life",
@@ -16,5 +10,17 @@
     "priority": "med",
     "category": "Coding",
     "id": 1776190314625
+  },
+  {
+    "text": "add a new reminder",
+    "priority": "high",
+    "category": "Life",
+    "id": 1776246517044
+  },
+  {
+    "text": "testing 123",
+    "priority": "high",
+    "category": "Life",
+    "id": 1776246661044
   }
 ]

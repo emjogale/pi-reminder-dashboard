@@ -19,13 +19,16 @@ function updateTime() {
 }
 
 /* reminder card functions */
+
 async function loadReminders() {
   const response = await fetch("/api/reminders", {
     method: "GET",
     cache: "no-store",
   });
   const reminders = await response.json();
-  console.log("loaded reminders", reminders);
+  const categoryToShow = document.getElementById("category-filter").value;
+  console.log("category to show is", categoryToShow);
+
   const list = document.getElementById("reminders-list");
   list.innerHTML = "";
 
@@ -179,3 +182,7 @@ setInterval(loadWeatherForCurrentLocation, 30 * 60 * 1000);
 document
   .getElementById("add-reminder-btn")
   .addEventListener("click", addReminder);
+
+document
+  .getElementById("category-filter")
+  .addEventListener("change", loadReminders);
