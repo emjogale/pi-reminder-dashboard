@@ -26,7 +26,11 @@ async function loadReminders() {
     cache: "no-store",
   });
   const reminders = await response.json();
-  const categoryToShow = document.getElementById("category-filter").value;
+  const categoryFilter = document.getElementById("category-filter");
+  const categoryToShow = categoryFilter.value;
+
+  categoryFilter.classList.toggle("active", categoryToShow !== "All");
+
   const remindersToShow =
     categoryToShow === "All"
       ? reminders
@@ -47,9 +51,9 @@ async function loadReminders() {
     const priority = document.createElement("span");
     priority.textContent = reminder.priority;
     priority.classList.add("reminder-priority");
-    const categoryspan = document.createElement("span");
-    categoryspan.textContent = reminder.category;
-    categoryspan.classList.add("reminder-category");
+    const categorySpan = document.createElement("span");
+    categorySpan.textContent = reminder.category;
+    categorySpan.classList.add("reminder-category");
 
     const del = document.createElement("button");
     del.textContent = "delete";
@@ -57,7 +61,7 @@ async function loadReminders() {
       deleteReminder(reminder.id);
     });
 
-    meta.append(categoryspan);
+    meta.append(categorySpan);
     meta.append(priority);
 
     li.appendChild(text);

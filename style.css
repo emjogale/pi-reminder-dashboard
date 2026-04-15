@@ -94,6 +94,11 @@ li {
   align-items: center;
   gap: 0.4rem;
 }
+
+#category-filter.active {
+  outline: 2px solid #214f94;
+  outline-offset: 2px;
+}
 #reminders-list {
   list-style: none;
   padding: 0;
