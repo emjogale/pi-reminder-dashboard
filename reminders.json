@@ -1,38 +1,26 @@
 [
   {
-    "text": "adding another one",
-    "priority": "high",
-    "category": "Life",
-    "id": 1776190252505
-  },
-  {
-    "text": "add sorting for categories or priority",
-    "priority": "med",
-    "category": "Coding",
-    "id": 1776190314625
-  },
-  {
-    "text": "add a new reminder",
-    "priority": "high",
-    "category": "Life",
-    "id": 1776246517044
-  },
-  {
-    "text": "testing 123",
-    "priority": "high",
-    "category": "Life",
-    "id": 1776246661044
-  },
-  {
-    "text": "pls respect the current filter when adding this",
-    "priority": "high",
+    "text": "And this is about planting the brocolis at some point soon",
+    "priority": "Med",
     "category": "Garden",
-    "id": 1776271907363
+    "id": 1776275317042
   },
   {
-    "text": "please check the current filter when addinghtis one too",
-    "priority": "high",
-    "category": "Coding",
-    "id": 1776271927146
+    "text": "This is all those linked in posts I have to prepare for my meeting!",
+    "priority": "High",
+    "category": "TRW",
+    "id": 1776275337787
+  },
+  {
+    "text": "And this is just that I've got to get the saurkraut thing sorted out someday",
+    "priority": "Low",
+    "category": "Life",
+    "id": 1776275374004
+  },
+  {
+    "text": "a high priority level life reminder",
+    "priority": "High",
+    "category": "Life",
+    "id": 1776341036330
   }
 ]

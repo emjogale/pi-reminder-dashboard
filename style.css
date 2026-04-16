@@ -88,14 +88,15 @@ li {
   padding: 0.35rem 0.6rem;
 }
 
-.reminder-filter {
+.reminder-filters {
   margin-bottom: 0.5rem;
   display: flex;
   align-items: center;
   gap: 0.4rem;
 }
 
-#category-filter.active {
+#category-filter.active,
+#priority-filter.active {
   outline: 2px solid #214f94;
   outline-offset: 2px;
 }

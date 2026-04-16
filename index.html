@@ -54,14 +54,22 @@
             <button id="add-reminder-btn">Add</button>
           </div>
           <div class="reminder-list-container">
-            <div class="reminder-filter">
-              <label for="category-filter">Filter:</label>
+            <div class="reminder-filters">
+              <label for="category-filter">Filter category:</label>
               <select name="category-filter" id="category-filter">
                 <option value="All">All</option>
                 <option value="Life">Life</option>
                 <option value="Garden">Garden</option>
                 <option value="Coding">Coding</option>
                 <option value="TRW">TRW</option>
+              </select>
+
+              <label for="priority-filter">Filter priority:</label>
+              <select name="priority-filter" id="priority-filter">
+                <option value="All">All</option>
+                <option value="High">High</option>
+                <option value="Med">Med</option>
+                <option value="Low">Low</option>
               </select>
             </div>
             <ul id="reminders-list"></ul>

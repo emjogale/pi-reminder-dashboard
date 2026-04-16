@@ -26,18 +26,40 @@ async function loadReminders() {
     cache: "no-store",
   });
   const reminders = await response.json();
+
   const categoryFilter = document.getElementById("category-filter");
   const categoryToShow = categoryFilter.value;
-
   categoryFilter.classList.toggle("active", categoryToShow !== "All");
 
-  const remindersToShow =
-    categoryToShow === "All"
-      ? reminders
-      : reminders.filter((reminder) => reminder.category === categoryToShow);
+  const priorityFilter = document.getElementById("priority-filter");
+  const priorityToShow = priorityFilter.value;
+  priorityFilter.classList.toggle("active", priorityToShow !== "All");
+
+  console.log("the priority to show is :", priorityToShow);
+
+  let remindersToShow = reminders;
+  if (categoryToShow !== "All") {
+    remindersToShow = remindersToShow.filter(
+      (reminder) => reminder.category === categoryToShow,
+    );
+  }
+  if (priorityToShow !== "All") {
+    remindersToShow = remindersToShow.filter(
+      (reminder) => reminder.priority === priorityToShow,
+    );
+  }
+
   const list = document.getElementById("reminders-list");
   list.innerHTML = "";
 
+  if (remindersToShow.length === 0) {
+    if (categoryToShow === "All") {
+      list.innerHTML = "<p>Currently no reminders</p>";
+      return;
+    }
+    list.innerHTML = `<p>Currently no reminders in ${categoryToShow}</p>`;
+    return;
+  }
   remindersToShow.forEach((reminder) => {
     const li = document.createElement("li");
 
@@ -191,4 +213,8 @@ document
 
 document
   .getElementById("category-filter")
+  .addEventListener("change", loadReminders);
+
+document
+  .getElementById("priority-filter")
   .addEventListener("change", loadReminders);
