@@ -62,6 +62,7 @@ async function loadReminders() {
   }
   remindersToShow.forEach((reminder) => {
     const li = document.createElement("li");
+    li.classList.add("reminder-item");
 
     const text = document.createElement("span");
     text.classList.add("reminder-text");
@@ -71,8 +72,15 @@ async function loadReminders() {
     meta.classList.add("reminder-meta");
 
     const priority = document.createElement("span");
-    priority.textContent = reminder.priority;
+    const priorityValue = reminder.priority.trim().toLowerCase();
+
+    priority.textContent = priorityValue;
     priority.classList.add("reminder-priority");
+    priority.classList.add(priorityValue);
+
+    const dot = document.createElement("span");
+    dot.classList.add("priority-dot", priorityValue);
+
     const categorySpan = document.createElement("span");
     categorySpan.textContent = reminder.category;
     categorySpan.classList.add("reminder-category");
@@ -85,6 +93,7 @@ async function loadReminders() {
 
     meta.append(categorySpan);
     meta.append(priority);
+    meta.append(dot);
 
     li.appendChild(text);
     li.append(meta);

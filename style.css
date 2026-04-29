@@ -1,3 +1,4 @@
+/* 1. Base styles */
 body {
   font-family: Arial, sans-serif;
   margin: 0;
@@ -5,16 +6,15 @@ body {
   background: #c7b9e6;
 }
 
+h1 {
+  margin-top: 0;
+}
+
+/* 2. Layout */
+
 .container {
   max-width: 900px;
   margin: auto;
-}
-
-footer {
-  background: white;
-  font-size: 0.75rem;
-  padding: 0.5rem;
-  border-radius: 8px;
 }
 
 .dashboard-grid {
@@ -23,6 +23,8 @@ footer {
   gap: 24px;
   margin-bottom: 1rem;
 }
+
+/* 3. Cards */
 
 .card {
   background: white;
@@ -40,16 +42,8 @@ footer {
   color: #444;
 }
 
-h1 {
-  margin-top: 0;
-}
+/* 4. Date and time */
 
-li {
-  display: flex;
-  justify-content: space-between;
-}
-
-/* date styles */
 #date {
   font-size: 1.2rem;
   margin-bottom: 8px;
@@ -62,13 +56,8 @@ li {
   margin: 0;
 }
 
-/* reminders styles */
+/* 5. Reminders controls */
 
-#reminder-input {
-  padding: 0.3rem;
-  flex: 1;
-  min-width: 150px;
-}
 .reminder-controls {
   display: flex;
   flex-wrap: wrap;
@@ -76,10 +65,21 @@ li {
   align-items: center;
   margin-bottom: 1rem;
 }
-.reminder-meta {
+
+.control-group {
   display: flex;
-  gap: 0.5rem;
   align-items: center;
+  gap: 0.3rem;
+}
+.control-group label {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+#reminder-input {
+  padding: 0.3rem;
+  flex: 1;
+  min-width: 150px;
 }
 
 #priority-select,
@@ -87,6 +87,8 @@ li {
 #add-reminder-btn {
   padding: 0.35rem 0.6rem;
 }
+
+/* 6. Reminder filters */
 
 .reminder-filters {
   margin-bottom: 0.5rem;
@@ -100,25 +102,42 @@ li {
   outline: 2px solid #214f94;
   outline-offset: 2px;
 }
+
+/* 7. Reminders list */
 #reminders-list {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-#reminders-list li {
+.reminder-item {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 0.5em;
-  padding: 0.5rem;
+  padding: 0.5rem 0.65rem;
   border: 1px solid rgb(163, 131, 232);
   border-radius: 8px;
 }
+
 .reminder-text {
   flex: 1;
   min-width: 0;
+  line-height: 1.4;
 }
+
+.reminder-meta {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+#reminders-list button {
+  margin-left: auto;
+}
+
+/* 8. Reminder badges and priority dot */
 
 .reminder-priority,
 .reminder-category {
@@ -131,23 +150,32 @@ li {
   background: #e3d7ff;
 }
 
+.priority-dot {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
 .reminder-category {
   background: #e6f4ea;
 }
 
-.control-group {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
+/* 9. Priority colours */
+.high {
+  color: red;
 }
-.control-group label {
-  font-size: 0.9rem;
-  color: #555;
+.med {
+  color: orange;
 }
-#reminders-list button {
-  margin-left: auto;
+.low {
+  color: green;
 }
-/* weather styles */
+
+/* 10. Weather */
+
 #weather-temp {
   font-size: 2rem;
   font-weight: 700;
@@ -163,4 +191,13 @@ li {
 #weather-range {
   font-size: 0.9rem;
   color: #777;
+}
+
+/* 11. Footer */
+
+footer {
+  background: white;
+  font-size: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 8px;
 }
