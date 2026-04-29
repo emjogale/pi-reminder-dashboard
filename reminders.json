@@ -12,15 +12,15 @@
     "id": 1776275337787
   },
   {
-    "text": "And this is just that I've got to get the saurkraut thing sorted out someday",
-    "priority": "Low",
-    "category": "Life",
-    "id": 1776275374004
-  },
-  {
     "text": "a high priority level life reminder",
     "priority": "High",
     "category": "Life",
     "id": 1776341036330
+  },
+  {
+    "text": "keep birping the sauerkraut!",
+    "priority": "low",
+    "category": "Life",
+    "id": 1777477226997
   }
 ]

@@ -91,9 +91,16 @@ async function loadReminders() {
       deleteReminder(reminder.id);
     });
 
+    const doneBtn = document.createElement("button");
+    doneBtn.textContent = "✔";
+    doneBtn.addEventListener("click", () => {
+      li.classList.toggle("done");
+    });
+
     meta.append(categorySpan);
     meta.append(priority);
     meta.append(dot);
+    meta.append(doneBtn);
 
     li.appendChild(text);
     li.append(meta);
@@ -160,7 +167,7 @@ function loadWeatherForCurrentLocation() {
 }
 
 async function loadWeather(latitude, longitude) {
-  const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FLondon`;
+  const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FLondon`;
 
   function getWeatherLabel(code) {
     if (code === 0) return "Clear sky";
@@ -171,6 +178,14 @@ async function loadWeather(latitude, longitude) {
     if (code === 71 || code === 73 || code === 75) return "Snow";
     if (code === 95) return "Thunderstorm";
     return "Unknown";
+  }
+
+  function getWindLabel(speed) {
+    if (speed < 10) return "Calm";
+    if (speed < 20) return "Light breeze";
+    if (speed < 30) return "Breezy";
+    if (speed < 50) return "Windy";
+    return "Very windy";
   }
 
   try {
@@ -189,12 +204,15 @@ async function loadWeather(latitude, longitude) {
 
     const data = await response.json();
     console.log("weather data:", data);
-    console.log("temperature ", data.current.temperature_2m);
+    console.log("wind speed ", data.current.wind_speed_10m);
 
-    ((document.getElementById("weather-location").textContent = data.timezone),
-      (document.getElementById("weather-summary").textContent = getWeatherLabel(
-        data.current.weather_code,
-      )));
+    document.getElementById("weather-location").textContent = data.timezone;
+    document.getElementById("weather-summary").textContent = getWeatherLabel(
+      data.current.weather_code,
+    );
+    document.getElementById("weather-wind").textContent = getWindLabel(
+      data.current.wind_speed_10m,
+    );
     document.getElementById("weather-temp").textContent =
       data.current.temperature_2m + "°C";
     document.getElementById("weather-range").textContent =
