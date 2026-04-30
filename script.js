@@ -17,6 +17,37 @@ function updateTime() {
     second: "2-digit",
   });
 }
+/* event card functions */
+async function loadEvents() {
+  const response = await fetch("/api/events", {
+    method: "GET",
+    cache: "no-store",
+  });
+  const events = await response.json();
+  console.log("events are: ", events);
+  const list = document.getElementById("events-list");
+  list.innerHTML = "";
+  events.forEach((event) => {
+    const li = document.createElement("li");
+    li.classList.add("list-item", "event-item");
+
+    const text = document.createElement("span");
+    text.classList.add("event-title");
+    text.textContent = event.title;
+
+    const meta = document.createElement("div");
+    meta.classList.add("event-meta");
+
+    const timeSpan = document.createElement("span");
+    timeSpan.textContent = event.time;
+
+    meta.appendChild(timeSpan);
+
+    li.appendChild(text);
+    li.appendChild(meta);
+    list.appendChild(li);
+  });
+}
 
 /* reminder card functions */
 
@@ -62,7 +93,7 @@ async function loadReminders() {
   }
   remindersToShow.forEach((reminder) => {
     const li = document.createElement("li");
-    li.classList.add("reminder-item");
+    li.classList.add("list-item", "reminder-item");
 
     const text = document.createElement("span");
     text.classList.add("reminder-text");
@@ -231,6 +262,7 @@ async function loadWeather(latitude, longitude) {
 updateTime();
 setInterval(updateTime, 1000);
 loadReminders();
+loadEvents();
 loadWeatherForCurrentLocation();
 setInterval(loadWeatherForCurrentLocation, 30 * 60 * 1000);
 

@@ -129,6 +129,30 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (req.url === "/api/events" && req.method === "GET") {
+    fs.readFile("./events.json", (err, data) => {
+      if (err) {
+        res.writeHead(500);
+        res.end("Error reading events");
+        return;
+      }
+      let events;
+      try {
+        events = JSON.parse(data);
+      } catch (error) {
+        res.writeHead(400);
+        res.end("Invalid JSON");
+        return;
+      }
+      res.writeHead(200, {
+        "Content-Type": "application/json",
+        "Cache-Control": "no-store",
+      });
+      res.end(JSON.stringify(events));
+    });
+    return;
+  }
+
   if (req.url === "/style.css") {
     filePath = "./style.css";
     contentType = "text/css";
