@@ -1,3 +1,5 @@
+import { getTrafficLightStatus } from "./trafficLight.js";
+
 /* date / time card functions */
 function updateTime() {
   const now = new Date();
@@ -57,6 +59,8 @@ async function loadReminders() {
     cache: "no-store",
   });
   const reminders = await response.json();
+  const trafficLight = getTrafficLightStatus(reminders);
+  console.log("traffic light colour is ", trafficLight);
 
   const categoryFilter = document.getElementById("category-filter");
   const categoryToShow = categoryFilter.value;

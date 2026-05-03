@@ -1,9 +1,12 @@
 export function getTrafficLightStatus(reminders) {
-  const hasHighPriorityReminder = reminders.some(
-    (reminder) => reminder.priority === "high",
+  const priorities = reminders.map((reminder) =>
+    reminder.priority.toLowerCase(),
   );
-  if (hasHighPriorityReminder) {
+  console.log("priorities are", priorities);
+  if (priorities.includes("high")) {
     return "red";
+  } else if (priorities.includes("medium")) {
+    return "amber";
   }
   return "green";
 }
