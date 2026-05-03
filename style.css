@@ -57,6 +57,17 @@ h1 {
   padding: 0.5rem 0.65rem;
   border: 1px solid rgb(163, 131, 232);
   border-radius: 8px;
+  cursor: default;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    opacity 0.2s ease;
+}
+
+.list-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  background-color: #e1d9f5;
 }
 
 /* Date and time */
@@ -127,21 +138,6 @@ h1 {
 }
 
 /* Reminders list */
-
-.reminder-item {
-  cursor: default;
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease,
-    opacity 0.2s ease;
-}
-
-.reminder-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-  background-color: #e1d9f5;
-}
-
 .reminder-item.done .reminder-text {
   text-decoration: line-through;
 }
