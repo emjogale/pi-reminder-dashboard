@@ -1,5 +1,11 @@
 import { getTrafficLightStatus } from "./trafficLight.js";
 
+const priorityToColor = {
+  high: "red",
+  med: "amber",
+  low: "green",
+};
+
 /* date / time card functions */
 function updateTime() {
   const now = new Date();
@@ -60,7 +66,10 @@ async function loadReminders() {
   });
   const reminders = await response.json();
   const trafficLight = getTrafficLightStatus(reminders);
-  console.log("traffic light colour is ", trafficLight);
+
+  const trafficLightDot = document.getElementById("traffic-dot");
+  trafficLightDot.classList.remove("red", "amber", "green");
+  trafficLightDot.classList.add(trafficLight);
 
   const categoryFilter = document.getElementById("category-filter");
   const categoryToShow = categoryFilter.value;
@@ -108,13 +117,13 @@ async function loadReminders() {
 
     const priority = document.createElement("span");
     const priorityValue = reminder.priority.trim().toLowerCase();
+    const colorClass = priorityToColor[priorityValue];
 
     priority.textContent = priorityValue;
     priority.classList.add("reminder-priority");
-    priority.classList.add(priorityValue);
 
     const dot = document.createElement("span");
-    dot.classList.add("priority-dot", priorityValue);
+    dot.classList.add("priority-dot", "dot", colorClass);
 
     const categorySpan = document.createElement("span");
     categorySpan.textContent = reminder.category;

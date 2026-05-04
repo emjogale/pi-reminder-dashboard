@@ -11,14 +11,14 @@ describe("getTrafficLightStatus", () => {
     expect(getTrafficLightStatus(reminders)).toBe("red");
   });
   it("returns amber if there is a high priority reminder", () => {
-    const reminders = [{ priority: "medium" }];
+    const reminders = [{ priority: "med" }];
 
     expect(getTrafficLightStatus(reminders)).toBe("amber");
   });
-  it("returns red if there are high, medium and low priority reminders", () => {
+  it("returns red if there are high, med and low priority reminders", () => {
     const reminders = [
       { priority: "high" },
-      { priority: "medium" },
+      { priority: "med" },
       { priority: "low" },
     ];
 
