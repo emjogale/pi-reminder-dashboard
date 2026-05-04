@@ -65,6 +65,7 @@ async function loadReminders() {
     cache: "no-store",
   });
   const reminders = await response.json();
+  console.log("reminders are: ", reminders);
   const trafficLight = getTrafficLightStatus(reminders);
 
   const trafficLightDot = document.getElementById("traffic-dot");
@@ -138,7 +139,7 @@ async function loadReminders() {
     const doneBtn = document.createElement("button");
     doneBtn.textContent = "✔";
     doneBtn.addEventListener("click", () => {
-      li.classList.toggle("done");
+      upDateReminder(reminder.id);
     });
 
     meta.append(categorySpan);
@@ -162,7 +163,7 @@ async function addReminder() {
   const text = input.value.trim();
   const priority = priorityInput.value;
   const category = categoryInput.value;
-  const reminder = { text, priority, category, id: Date.now() };
+  const reminder = { text, priority, category, id: Date.now(), done: false };
   console.log("sending reminder:", reminder);
 
   if (!text) {
@@ -186,6 +187,13 @@ async function deleteReminder(id) {
     method: "DELETE",
   });
   console.log("delete status", response.status);
+  await loadReminders();
+}
+async function upDateReminder(id) {
+  const response = await fetch(`/api/reminders/${id}`, {
+    method: "PATCH",
+  });
+  console.log("done status", response.status);
   await loadReminders();
 }
 

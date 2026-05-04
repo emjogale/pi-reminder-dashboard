@@ -1,26 +1,30 @@
 [
   {
-    "text": "And this is about planting the brocolis at some point soon",
-    "priority": "Med",
-    "category": "Garden",
-    "id": 1776275317042
-  },
-  {
-    "text": "This is all those linked in posts I have to prepare for my meeting!",
-    "priority": "High",
-    "category": "TRW",
-    "id": 1776275337787
-  },
-  {
-    "text": "a high priority level life reminder",
-    "priority": "High",
+    "text": "New high importance",
+    "priority": "high",
     "category": "Life",
-    "id": 1776341036330
+    "id": 1777913892225,
+    "done": false
   },
   {
-    "text": "keep birping the sauerkraut!",
+    "text": "new medium importance",
+    "priority": "med",
+    "category": "Life",
+    "id": 1777914334750,
+    "done": false
+  },
+  {
+    "text": "a new low",
+    "priority": "med",
+    "category": "Coding",
+    "id": 1777914342989,
+    "done": false
+  },
+  {
+    "text": "actually This is a low",
     "priority": "low",
-    "category": "Life",
-    "id": 1777477226997
+    "category": "Coding",
+    "id": 1777914360365,
+    "done": true
   }
 ]

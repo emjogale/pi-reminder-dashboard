@@ -63,6 +63,11 @@ const server = http.createServer((req, res) => {
           res.end("Invalid JSON");
           return;
         }
+        if (!Array.isArray(reminders)) {
+          res.writeHead(500);
+          res.end("Reminders data is not an array");
+          return;
+        }
         reminders.push(newReminder);
 
         fs.writeFile(
@@ -109,9 +114,7 @@ const server = http.createServer((req, res) => {
       const updatedReminders = reminders.filter(
         (reminder) => Number(reminder.id) !== id,
       );
-      console.log("before length", reminders.length);
-      console.log("after length", updatedReminders.length);
-      console.log("about to write updated reminders");
+
       fs.writeFile(
         "./reminders.json",
         JSON.stringify(updatedReminders, null, 2),
@@ -123,6 +126,64 @@ const server = http.createServer((req, res) => {
           }
           res.writeHead(200);
           res.end("Reminder deleted");
+        },
+      );
+    });
+    return;
+  }
+  if (req.url.startsWith("/api/reminders/") && req.method === "PATCH") {
+    const parts = req.url.split("/");
+    const id = Number(parts[parts.length - 1]);
+    if (isNaN(id)) {
+      res.writeHead(400);
+      res.end("Invalid reminder id");
+      return;
+    }
+    fs.readFile("./reminders.json", (err, data) => {
+      if (err) {
+        res.writeHead(500);
+        res.end("Error reading reminders");
+        return;
+      }
+      let reminders;
+      try {
+        reminders = JSON.parse(data);
+      } catch (error) {
+        res.writeHead(500);
+        res.end("Invalid JSON");
+        return;
+      }
+
+      const reminderToUpdate = reminders.find(
+        (reminder) => Number(reminder.id) === id,
+      );
+
+      if (!reminderToUpdate) {
+        res.writeHead(404);
+        res.end("Reminder not found");
+        reurn;
+      }
+
+      const updatedReminder = {
+        ...reminderToUpdate,
+        done: !reminderToUpdate.done,
+      };
+
+      const updatedReminders = reminders.map((reminder) =>
+        Number(reminder.id) === id ? updatedReminder : reminder,
+      );
+
+      fs.writeFile(
+        "./reminders.json",
+        JSON.stringify(updatedReminders, null, 2),
+        (err) => {
+          if (err) {
+            res.writeHead(500);
+            res.end("Error writing reminders");
+            return;
+          }
+          res.writeHead(200);
+          res.end("Reminder updated");
         },
       );
     });
