@@ -1,6 +1,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { getTrafficLightStatus } = require("./trafficLightNode.js");
 
 const server = http.createServer((req, res) => {
   console.log("URL:", req.url, "METHOD:", req.method);
@@ -161,7 +162,7 @@ const server = http.createServer((req, res) => {
       if (!reminderToUpdate) {
         res.writeHead(404);
         res.end("Reminder not found");
-        reurn;
+        return;
       }
 
       const updatedReminder = {
@@ -210,6 +211,48 @@ const server = http.createServer((req, res) => {
         "Cache-Control": "no-store",
       });
       res.end(JSON.stringify(events));
+    });
+    return;
+  }
+
+  if (req.url === "/api/status" && req.method === "GET") {
+    fs.readFile("./reminders.json", (err, data) => {
+      if (err) {
+        res.writeHead(500);
+        res.end("Error reading reminders");
+        return;
+      }
+      let reminders;
+      try {
+        reminders = JSON.parse(data);
+      } catch (error) {
+        res.writeHead(400);
+        res.end("Invalid JSON");
+        return;
+      }
+      fs.readFile("./events.json", (err, data) => {
+        if (err) {
+          res.writeHead(500);
+          res.end("Error reading events");
+          return;
+        }
+        let events;
+        try {
+          events = JSON.parse(data);
+        } catch (error) {
+          res.writeHead(400);
+          res.end("Invalid JSON");
+          return;
+        }
+        const now = new Date().toLocaleTimeString("en-GB", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        });
+        const status = getTrafficLightStatus(reminders, events, now);
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ status }));
+      });
     });
     return;
   }

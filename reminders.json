@@ -19,5 +19,12 @@
     "category": "Coding",
     "id": 1777914360365,
     "done": true
+  },
+  {
+    "text": "check in with this high priority one",
+    "priority": "high",
+    "category": "Life",
+    "id": 1777997671103,
+    "done": false
   }
 ]
