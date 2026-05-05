@@ -226,6 +226,9 @@ const server = http.createServer((req, res) => {
   } else if (req.url === "/script2.js") {
     filePath = "./script2.js";
     contentType = "text/javascript";
+  } else if (req.url.startsWith("/helpers/")) {
+    filePath = "." + req.url;
+    contentType = "text/javascript";
   } else if (req.url === "/reminders.json") {
     filePath = "./reminders.json";
     contentType = "application/json";

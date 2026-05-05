@@ -139,7 +139,7 @@ async function loadReminders() {
     const doneBtn = document.createElement("button");
     doneBtn.textContent = "✔";
     doneBtn.addEventListener("click", () => {
-      upDateReminder(reminder.id);
+      toggleReminderDone(reminder.id);
     });
 
     meta.append(categorySpan);
@@ -189,7 +189,7 @@ async function deleteReminder(id) {
   console.log("delete status", response.status);
   await loadReminders();
 }
-async function upDateReminder(id) {
+async function toggleReminderDone(id) {
   const response = await fetch(`/api/reminders/${id}`, {
     method: "PATCH",
   });

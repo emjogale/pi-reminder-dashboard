@@ -1,11 +1,30 @@
-export function getTrafficLightStatus(reminders) {
-  const priorities = reminders.map((reminder) =>
+import { timeInMinutes } from "./helpers/timeInMinutes.js";
+
+export function getTrafficLightStatus(reminders, events, now) {
+  const minutes = now ? timeInMinutes(now) : null;
+  const remindersWithPriorities = reminders.filter(
+    (reminder) => reminder.priority && reminder.priority.trim() !== "",
+  );
+
+  const priorities = remindersWithPriorities.map((reminder) =>
     reminder.priority.trim().toLowerCase(),
   );
-  console.log("priorities are", priorities);
-  if (priorities.includes("high")) {
+
+  const eventsWithTime = events ? events.filter((event) => event.time) : [];
+
+  const timeDifferences = minutes
+    ? eventsWithTime.map((event) => timeInMinutes(event.time) - minutes)
+    : [];
+
+  if (
+    priorities.includes("high") ||
+    timeDifferences.some((diff) => diff >= 0 && diff <= 60)
+  ) {
     return "red";
-  } else if (priorities.includes("med")) {
+  } else if (
+    priorities.includes("med") ||
+    timeDifferences.some((diff) => diff >= 0 && diff <= 480)
+  ) {
     return "amber";
   }
   return "green";

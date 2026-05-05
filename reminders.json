@@ -1,12 +1,5 @@
 [
   {
-    "text": "New high importance",
-    "priority": "high",
-    "category": "Life",
-    "id": 1777913892225,
-    "done": false
-  },
-  {
     "text": "new medium importance",
     "priority": "med",
     "category": "Life",
