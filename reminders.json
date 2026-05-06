@@ -1,19 +1,5 @@
 [
   {
-    "text": "new medium importance",
-    "priority": "med",
-    "category": "Life",
-    "id": 1777914334750,
-    "done": false
-  },
-  {
-    "text": "a new low",
-    "priority": "med",
-    "category": "Coding",
-    "id": 1777914342989,
-    "done": false
-  },
-  {
     "text": "actually This is a low",
     "priority": "low",
     "category": "Coding",
@@ -21,10 +7,10 @@
     "done": true
   },
   {
-    "text": "check in with this high priority one",
-    "priority": "high",
+    "text": "now its just amber",
+    "priority": "med",
     "category": "Life",
-    "id": 1777997671103,
+    "id": 1778083206239,
     "done": false
   }
 ]
