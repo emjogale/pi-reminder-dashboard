@@ -248,7 +248,8 @@ h1 {
   color: #444;
 }
 
-#weather-wind {
+#weather-wind,
+#precipitation {
   color: #555;
 }
 

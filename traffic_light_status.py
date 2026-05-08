@@ -17,7 +17,7 @@ while True:
 	amber.off()
 	green.off()
 	try:
-		response = requests.get("http://192.168.0.150:3000/api/status")
+		response = requests.fetch("/api/status")
 		data = response.json()
 		
 		status = data["status"]

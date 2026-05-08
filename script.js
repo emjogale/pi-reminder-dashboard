@@ -32,7 +32,7 @@ async function loadEvents() {
     cache: "no-store",
   });
   const events = await response.json();
-  console.log("events are: ", events);
+
   const list = document.getElementById("events-list");
   list.innerHTML = "";
   events.forEach((event) => {
@@ -65,7 +65,7 @@ async function loadReminders() {
     cache: "no-store",
   });
   const reminders = await response.json();
-  console.log("reminders are: ", reminders);
+
   const trafficLight = getTrafficLightStatus(reminders);
 
   const trafficLightDot = document.getElementById("traffic-dot");
@@ -79,8 +79,6 @@ async function loadReminders() {
   const priorityFilter = document.getElementById("priority-filter");
   const priorityToShow = priorityFilter.value;
   priorityFilter.classList.toggle("active", priorityToShow !== "All");
-
-  console.log("the priority to show is :", priorityToShow);
 
   let remindersToShow = reminders;
   if (categoryToShow !== "All") {
@@ -164,7 +162,6 @@ async function addReminder() {
   const priority = priorityInput.value;
   const category = categoryInput.value;
   const reminder = { text, priority, category, id: Date.now(), done: false };
-  console.log("sending reminder:", reminder);
 
   if (!text) {
     return;
@@ -176,7 +173,7 @@ async function addReminder() {
     },
     body: JSON.stringify(reminder),
   });
-  console.log("add finished");
+
   input.value = "";
 
   await loadReminders();
@@ -186,14 +183,14 @@ async function deleteReminder(id) {
   const response = await fetch(`/api/reminders/${id}`, {
     method: "DELETE",
   });
-  console.log("delete status", response.status);
+
   await loadReminders();
 }
 async function toggleReminderDone(id) {
   const response = await fetch(`/api/reminders/${id}`, {
     method: "PATCH",
   });
-  console.log("done status", response.status);
+
   await loadReminders();
 }
 
@@ -219,7 +216,7 @@ function loadWeatherForCurrentLocation() {
 }
 
 async function loadWeather(latitude, longitude) {
-  const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FLondon`;
+  const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code,wind_speed_10m,precipitation_probability&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FLondon`;
 
   function getWeatherLabel(code) {
     if (code === 0) return "Clear sky";
@@ -242,7 +239,6 @@ async function loadWeather(latitude, longitude) {
 
   try {
     const response = await fetch(weatherUrl);
-    console.log("weather status:", response.status);
 
     if (!response.ok) {
       throw new Error("Weather request failed: " + response.status);
@@ -256,7 +252,7 @@ async function loadWeather(latitude, longitude) {
 
     const data = await response.json();
     console.log("weather data:", data);
-    console.log("wind speed ", data.current.wind_speed_10m);
+    const rainChance = data.daily.precipitation_probability_max[0];
 
     document.getElementById("weather-location").textContent = data.timezone;
     document.getElementById("weather-summary").textContent = getWeatherLabel(
@@ -265,6 +261,7 @@ async function loadWeather(latitude, longitude) {
     document.getElementById("weather-wind").textContent = getWindLabel(
       data.current.wind_speed_10m,
     );
+    document.getElementById("precipitation").textContent = `💧${rainChance}%`;
     document.getElementById("weather-temp").textContent =
       data.current.temperature_2m + "°C";
     document.getElementById("weather-range").textContent =
