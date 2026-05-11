@@ -260,11 +260,11 @@ const server = http.createServer((req, res) => {
   if (req.url === "/style.css") {
     filePath = "./style.css";
     contentType = "text/css";
-  } else if (req.url === "/script.js") {
-    filePath = "./script.js";
+  } else if (req.url === "/scripts/script.js") {
+    filePath = "./scripts/script.js";
     contentType = "text/javascript";
-  } else if (req.url === "/trafficLight.js") {
-    filePath = "./trafficLight.js";
+  } else if (req.url === "/scripts/trafficLight.js") {
+    filePath = "./scripts/trafficLight.js";
     contentType = "text/javascript";
   } else if (req.url === "/script2.js") {
     filePath = "./script2.js";

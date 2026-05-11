@@ -1,4 +1,4 @@
-import { timeInMinutes } from "./helpers/timeInMinutes.js";
+import { timeInMinutes } from "../helpers/timeInMinutes.js";
 
 export function getTrafficLightStatus(reminders, events, now) {
   const minutes = now ? timeInMinutes(now) : null;

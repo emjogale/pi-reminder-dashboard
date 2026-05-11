@@ -252,7 +252,9 @@ h1 {
 #precipitation {
   color: #555;
 }
-
+.precipitation {
+  font-size: 0.8rem;
+}
 .weather-meta {
   display: flex;
   justify-content: space-between;

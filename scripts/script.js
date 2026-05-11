@@ -253,6 +253,17 @@ async function loadWeather(latitude, longitude) {
     const data = await response.json();
     console.log("weather data:", data);
     const rainChance = data.daily.precipitation_probability_max[0];
+    function getPrecipitationEmoji(rainChance) {
+      if (rainChance >= 70) {
+        return "☔";
+      } else if (rainChance >= 40) {
+        return "💧";
+      } else if (rainChance >= 20) {
+        return "🌦️";
+      } else {
+        return "☀️";
+      }
+    }
 
     document.getElementById("weather-location").textContent = data.timezone;
     document.getElementById("weather-summary").textContent = getWeatherLabel(
@@ -261,7 +272,8 @@ async function loadWeather(latitude, longitude) {
     document.getElementById("weather-wind").textContent = getWindLabel(
       data.current.wind_speed_10m,
     );
-    document.getElementById("precipitation").textContent = `💧${rainChance}%`;
+    document.getElementById("precipitation").textContent =
+      `${getPrecipitationEmoji(rainChance)} ${rainChance}%`;
     document.getElementById("weather-temp").textContent =
       data.current.temperature_2m + "°C";
     document.getElementById("weather-range").textContent =
