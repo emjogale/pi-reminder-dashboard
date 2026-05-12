@@ -266,6 +266,9 @@ const server = http.createServer((req, res) => {
   } else if (req.url === "/scripts/trafficLight.js") {
     filePath = "./scripts/trafficLight.js";
     contentType = "text/javascript";
+  } else if (req.url === "/scripts/weather.js") {
+    filePath = "./scripts/weather.js";
+    contentType = "text/javascript";
   } else if (req.url === "/script2.js") {
     filePath = "./script2.js";
     contentType = "text/javascript";

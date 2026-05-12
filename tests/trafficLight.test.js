@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getTrafficLightStatus } from "../trafficLight";
+import { getTrafficLightStatus } from "../scripts/trafficLight";
 
 describe("getTrafficLightStatus", () => {
   it("returns green when there are no reminders", () => {
@@ -48,7 +48,7 @@ describe("getTrafficLightStatus", () => {
     expect(getTrafficLightStatus(reminders, events)).toBe("green");
   });
 
-  it.only("returns amber if an event is coming up soon", () => {
+  it("returns amber if an event is coming up soon", () => {
     const events = [{ time: "19:00" }, { time: "21:00" }];
     const reminders = [];
     const now = "13:00";

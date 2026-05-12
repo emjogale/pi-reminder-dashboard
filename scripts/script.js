@@ -1,4 +1,10 @@
 import { getTrafficLightStatus } from "./trafficLight.js";
+import {
+  getWeatherLabel,
+  getWindLabel,
+  getPrecipitationEmoji,
+  getRainChance,
+} from "./weather.js";
 
 const priorityToColor = {
   high: "red",
@@ -218,25 +224,6 @@ function loadWeatherForCurrentLocation() {
 async function loadWeather(latitude, longitude) {
   const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code,wind_speed_10m,precipitation_probability&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FLondon`;
 
-  function getWeatherLabel(code) {
-    if (code === 0) return "Clear sky";
-    if (code === 1 || code === 2 || code === 3) return "Partly cloudy";
-    if (code === 45 || code === 48) return "Fog";
-    if (code === 51 || code === 53 || code === 55) return "Drizzle";
-    if (code === 61 || code === 63 || code === 65) return "Rain";
-    if (code === 71 || code === 73 || code === 75) return "Snow";
-    if (code === 95) return "Thunderstorm";
-    return "Unknown";
-  }
-
-  function getWindLabel(speed) {
-    if (speed < 10) return "Calm";
-    if (speed < 20) return "Light breeze";
-    if (speed < 30) return "Breezy";
-    if (speed < 50) return "Windy";
-    return "Very windy";
-  }
-
   try {
     const response = await fetch(weatherUrl);
 
@@ -253,17 +240,6 @@ async function loadWeather(latitude, longitude) {
     const data = await response.json();
     console.log("weather data:", data);
     const rainChance = data.daily.precipitation_probability_max[0];
-    function getPrecipitationEmoji(rainChance) {
-      if (rainChance >= 70) {
-        return "☔";
-      } else if (rainChance >= 40) {
-        return "💧";
-      } else if (rainChance >= 20) {
-        return "🌦️";
-      } else {
-        return "☀️";
-      }
-    }
 
     document.getElementById("weather-location").textContent = data.timezone;
     document.getElementById("weather-summary").textContent = getWeatherLabel(
@@ -273,7 +249,8 @@ async function loadWeather(latitude, longitude) {
       data.current.wind_speed_10m,
     );
     document.getElementById("precipitation").textContent =
-      `${getPrecipitationEmoji(rainChance)} ${rainChance}%`;
+      `${getPrecipitationEmoji(rainChance)} ${getRainChance(rainChance)} (${rainChance}%)`;
+
     document.getElementById("weather-temp").textContent =
       data.current.temperature_2m + "°C";
     document.getElementById("weather-range").textContent =
