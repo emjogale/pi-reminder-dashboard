@@ -253,11 +253,22 @@ h1 {
   color: #555;
   font-size: 0.95rem;
 }
-
+.weather-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.weather-header h2 {
+  margin-bottom: 0;
+}
 .weather-meta {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
+}
+.weather-meta,
+.weather-header span {
   font-size: 0.9rem;
   color: #777;
 }

@@ -224,6 +224,8 @@ function loadWeatherForCurrentLocation() {
 async function loadWeather(latitude, longitude) {
   const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code,wind_speed_10m,precipitation_probability&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FLondon`;
 
+  let timestamp;
+
   try {
     const response = await fetch(weatherUrl);
 
@@ -236,12 +238,20 @@ async function loadWeather(latitude, longitude) {
         "Weather temporarily unavailable";
       return;
     }
+    timestamp = new Date().toLocaleString("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+
+    console.log("timestamp is", timestamp);
 
     const data = await response.json();
     console.log("weather data:", data);
     const rainChance = data.daily.precipitation_probability_max[0];
 
     document.getElementById("weather-location").textContent = data.timezone;
+    document.getElementById("last-updated").textContent =
+      `(updated ${timestamp})`;
     document.getElementById("weather-summary").textContent = getWeatherLabel(
       data.current.weather_code,
     );
