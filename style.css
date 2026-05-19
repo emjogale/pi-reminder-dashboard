@@ -221,6 +221,10 @@ h1 {
   background: #e6f4ea;
 }
 
+.overdue-item {
+  border-left: 4px solid #d66;
+}
+
 /* Weather */
 
 .weather-main {

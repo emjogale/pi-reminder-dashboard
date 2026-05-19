@@ -1,3 +1,4 @@
+import { isOverdue } from "./reminders.js";
 import { getTrafficLightStatus } from "./trafficLight.js";
 import {
   getWeatherLabel,
@@ -110,8 +111,12 @@ async function loadReminders() {
     return;
   }
   remindersToShow.forEach((reminder) => {
+    const isOverdueReminder = isOverdue(reminder);
     const li = document.createElement("li");
     li.classList.add("list-item", "reminder-item");
+    if (isOverdueReminder) {
+      li.classList.add("overdue-item");
+    }
 
     const text = document.createElement("span");
     text.classList.add("reminder-text");
@@ -163,11 +168,21 @@ async function addReminder() {
   const input = document.getElementById("reminder-input");
   const priorityInput = document.getElementById("priority-select");
   const categoryInput = document.getElementById("category-select");
+  const dueDateInput = document.getElementById("due-date");
 
   const text = input.value.trim();
   const priority = priorityInput.value;
   const category = categoryInput.value;
-  const reminder = { text, priority, category, id: Date.now(), done: false };
+  const dueDate = dueDateInput.value;
+
+  const reminder = {
+    text,
+    priority,
+    category,
+    dueDate,
+    id: Date.now(),
+    done: false,
+  };
 
   if (!text) {
     return;
@@ -181,6 +196,7 @@ async function addReminder() {
   });
 
   input.value = "";
+  dueDateInput.value = null;
 
   await loadReminders();
 }
@@ -225,7 +241,7 @@ async function loadWeather(latitude, longitude) {
   const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code,wind_speed_10m,precipitation_probability&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FLondon`;
 
   let timestamp;
-
+  document.getElementById("weather-summary").textContent = "Weather loading...";
   try {
     const response = await fetch(weatherUrl);
 
@@ -233,11 +249,6 @@ async function loadWeather(latitude, longitude) {
       throw new Error("Weather request failed: " + response.status);
     }
 
-    if (!response.ok) {
-      document.getElementById("weather-summary").textContent =
-        "Weather temporarily unavailable";
-      return;
-    }
     timestamp = new Date().toLocaleString("en-GB", {
       hour: "2-digit",
       minute: "2-digit",
@@ -272,6 +283,9 @@ async function loadWeather(latitude, longitude) {
       "°C";
   } catch (error) {
     console.error("full weather error:", error);
+    document.getElementById("weather-summary").textContent =
+      "Weather temporarily unavailable";
+    return;
   }
 }
 

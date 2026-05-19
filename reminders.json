@@ -4,6 +4,15 @@
     "priority": "low",
     "category": "Coding",
     "id": 1777914360365,
+    "dueDate": "2026-05-18",
     "done": true
+  },
+  {
+    "text": "high importance - plant out beans",
+    "priority": "high",
+    "category": "Garden",
+    "dueDate": "2026-05-20",
+    "id": 1779113357129,
+    "done": false
   }
 ]
