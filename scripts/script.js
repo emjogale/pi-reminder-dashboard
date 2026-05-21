@@ -110,14 +110,22 @@ async function loadReminders() {
     list.innerHTML = `<p>Currently no reminders in ${categoryToShow}</p>`;
     return;
   }
-  remindersToShow.forEach((reminder) => {
+
+  let sortedReminders = [...remindersToShow].sort((x, y) => {
+    return isOverdue(x) === isOverdue(y) ? 0 : isOverdue(x) ? -1 : 1;
+  });
+  console.log("sorted reminders are ", sortedReminders);
+
+  sortedReminders.forEach((reminder) => {
     const isOverdueReminder = isOverdue(reminder);
     const li = document.createElement("li");
     li.classList.add("list-item", "reminder-item");
     if (isOverdueReminder) {
       li.classList.add("overdue-item");
     }
-
+    if (reminder.done) {
+      li.classList.add("done");
+    }
     const text = document.createElement("span");
     text.classList.add("reminder-text");
     text.textContent = reminder.text;
