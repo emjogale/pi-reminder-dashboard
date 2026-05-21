@@ -6,3 +6,25 @@ export function isOverdue(reminder) {
   dueDate.setHours(0, 0, 0, 0);
   return dueDate < today;
 }
+
+export function sortReminders(reminders) {
+  let sortedReminders = [...reminders].sort((x, y) => {
+    return isOverdue(x) === isOverdue(y) ? 0 : isOverdue(x) ? -1 : 1;
+  });
+  return sortedReminders;
+}
+
+export function filterReminders(reminders, categoryToShow, priorityToShow) {
+  let remindersToShow = reminders;
+  if (categoryToShow !== "All") {
+    remindersToShow = remindersToShow.filter(
+      (reminder) => reminder.category === categoryToShow,
+    );
+  }
+  if (priorityToShow !== "All") {
+    remindersToShow = remindersToShow.filter(
+      (reminder) => reminder.priority === priorityToShow,
+    );
+  }
+  return remindersToShow;
+}

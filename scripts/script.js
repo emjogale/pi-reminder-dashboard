@@ -1,4 +1,4 @@
-import { isOverdue } from "./reminders.js";
+import { isOverdue, sortReminders, filterReminders } from "./reminders.js";
 import { getTrafficLightStatus } from "./trafficLight.js";
 import {
   getWeatherLabel,
@@ -87,17 +87,11 @@ async function loadReminders() {
   const priorityToShow = priorityFilter.value;
   priorityFilter.classList.toggle("active", priorityToShow !== "All");
 
-  let remindersToShow = reminders;
-  if (categoryToShow !== "All") {
-    remindersToShow = remindersToShow.filter(
-      (reminder) => reminder.category === categoryToShow,
-    );
-  }
-  if (priorityToShow !== "All") {
-    remindersToShow = remindersToShow.filter(
-      (reminder) => reminder.priority === priorityToShow,
-    );
-  }
+  const remindersToShow = filterReminders(
+    reminders,
+    categoryToShow,
+    priorityToShow,
+  );
 
   const list = document.getElementById("reminders-list");
   list.innerHTML = "";
@@ -111,10 +105,7 @@ async function loadReminders() {
     return;
   }
 
-  let sortedReminders = [...remindersToShow].sort((x, y) => {
-    return isOverdue(x) === isOverdue(y) ? 0 : isOverdue(x) ? -1 : 1;
-  });
-  console.log("sorted reminders are ", sortedReminders);
+  let sortedReminders = sortReminders([...remindersToShow]);
 
   sortedReminders.forEach((reminder) => {
     const isOverdueReminder = isOverdue(reminder);
